@@ -2,6 +2,7 @@
 "use client";
 
 import ArrivalScene from "./animations/scenes/arrival/arrival-scene";
+import ForbiddenForestScene from "./animations/scenes/forbidden-forest/forbidden-forest";
 import GreatHallScene from "./animations/scenes/great-hall/great-hall-scene";
 import "./styles/magic-scene.css";
 
@@ -18,8 +19,8 @@ const scenes = [
     section: "Experience",
   },
   {
-    id: "library",
-    name: "The Library",
+    id: "chamber",
+    name: "The Chamber of Secrets",
     section: "Skills",
   },
   {
@@ -57,6 +58,10 @@ export default function MagicPortfolio() {
 
         if(scene.id === "great-hall"){
           return <GreatHallScene key={scene.id} />
+        }
+
+        if(scene.id === "chamber"){
+          return <ForbiddenForestScene key={scene.id} />
         }
 
         return (
