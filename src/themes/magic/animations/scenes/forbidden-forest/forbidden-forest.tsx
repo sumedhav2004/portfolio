@@ -6,11 +6,17 @@ import { createDementorAnimation } from "../../../components/forbidden-forest/de
 import { createWandAnimation } from "../../../components/forbidden-forest/wand-animation";
 import { createPatronusAnimation } from "../../../components/forbidden-forest/patronus-animation"; 
 import SkillSection from "../../../components/forbidden-forest/skill-section";
+import Patronus from "../../../components/forbidden-forest/patronus";
+import { createPatronusStagAnimation } from "../../../components/forbidden-forest/patronus-stag-animation";
+import { createDementorsRepelAnimation } from "../../../components/forbidden-forest/dementors-repel-animation";
 
 export default function ForbiddenForestScene() {
   const layerRef = useRef(null)
   const wandTimelineRef = useRef<ReturnType<typeof createWandAnimation>>(null);
   const patronusTimelineRef = useRef<ReturnType<typeof createPatronusAnimation> | null>(null);
+  const patronusStagTimelineRef = useRef<ReturnType<typeof createPatronusStagAnimation>>(null);
+  const dementorsRepelTimelineRef = useRef<ReturnType<typeof createDementorsRepelAnimation>>(null);
+  const dementorsRepelledRef = useRef(false);
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -24,12 +30,23 @@ export default function ForbiddenForestScene() {
     const patronusTimeline = createPatronusAnimation(layer);
     patronusTimelineRef.current = patronusTimeline;
 
+    const patronusStagTimeline = createPatronusStagAnimation(layer);
+    patronusStagTimelineRef.current = patronusStagTimeline;
+
+    const dementorsRepelTimeline = createDementorsRepelAnimation(layer);
+    dementorsRepelTimelineRef.current = dementorsRepelTimeline;
+
     return () => {
       dementorCleanup();
       wandTimeline?.kill();
       wandTimelineRef.current = null;
       patronusTimeline?.kill();
       patronusTimelineRef.current = null;
+      patronusStagTimeline?.kill();
+      patronusStagTimelineRef.current = null;
+      dementorsRepelTimeline?.kill();
+      dementorsRepelTimelineRef.current = null;
+      dementorsRepelledRef.current = false;
     };
   }, []);
   return (
@@ -75,7 +92,7 @@ export default function ForbiddenForestScene() {
           <img 
             src="/themes/magic/elements/forbidden-forest/dementor1.png"
             alt=""
-            className="absolute w-60 bottom-50 left-1/4 opacity-80"
+            className="absolute w-40 bottom-50 left-1/4 opacity-90"
           />
         </div>
       </div>
@@ -98,7 +115,7 @@ export default function ForbiddenForestScene() {
           <img 
             src="/themes/magic/elements/forbidden-forest/dementor3.png"
             alt=""
-            className="absolute w-60 bottom-50 left-3/4 opacity-90"
+            className="absolute w-50 bottom-50 left-3/4 opacity-90"
           />
         </div>
 
@@ -106,7 +123,7 @@ export default function ForbiddenForestScene() {
           <img 
             src="/themes/magic/elements/forbidden-forest/dementor2.png"
             alt=""
-            className="absolute w-60 bottom-80 left-10 opacity-80"
+            className="absolute w-50 bottom-80 left-10 opacity-90"
           />
         </div>
 
@@ -115,9 +132,9 @@ export default function ForbiddenForestScene() {
       <div className="absolute inset-0 z-50">
         <div data-dementor="dementor4" className="absolute inset-0 ">
           <img 
-            src="/themes/magic/elements/forbidden-forest/dementor4.png"
+            src="/themes/magic/elements/forbidden-forest/dementor2.png"
             alt=""
-            className="absolute w-60 bottom-30 left-1/2 opacity-70"
+            className="absolute w-60 bottom-30 left-1/2 opacity-90"
           />
         </div>
 
@@ -165,6 +182,10 @@ export default function ForbiddenForestScene() {
   />
 </div>
 
+<div className="pointer-events-none absolute inset-0 z-55">
+  <Patronus />
+</div>
+
 
       <div className="absolute inset-0 z-80">
   <button
@@ -173,6 +194,14 @@ export default function ForbiddenForestScene() {
     onClick={() => {
       wandTimelineRef.current?.restart();
       patronusTimelineRef.current?.restart();
+      patronusStagTimelineRef.current
+        ?.restart()
+        .delay(1.5);
+
+      if (!dementorsRepelledRef.current) {
+        dementorsRepelledRef.current = true;
+        dementorsRepelTimelineRef.current?.play(0);
+      }
     }}
     className="absolute bottom-0 left-2/5 w-40 cursor-pointer bg-transparent rotate-180"
   >
@@ -189,8 +218,8 @@ export default function ForbiddenForestScene() {
 
       <div className="absolute inset-0 z-70">
         {/* Underground rocks */}
-        <div className="absolute w-fit top-70 left-45/100">
-            <h2>Skills</h2>
+        <div className="absolute w-fit top-70 left-1/3">
+            <h2>Projects and Works</h2>
         </div>
 
         <div className="absolute top-90 w-full">
