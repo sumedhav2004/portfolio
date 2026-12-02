@@ -3,6 +3,7 @@
 
 import ArrivalScene from "./animations/scenes/arrival/arrival-scene";
 import ForbiddenForestScene from "./animations/scenes/forbidden-forest/forbidden-forest";
+import Graveyard from "./animations/scenes/graveyard/graveyard";
 import GreatHallScene from "./animations/scenes/great-hall/great-hall-scene";
 import "./styles/magic-scene.css";
 
@@ -19,13 +20,13 @@ const scenes = [
     section: "Experience",
   },
   {
-    id: "chamber",
-    name: "The Chamber of Secrets",
+    id: "forbidden-forest",
+    name: "The Forbidden Forest",
     section: "Skills",
   },
   {
-    id: "workshop",
-    name: "The Enchanted Workshop",
+    id: "graveyard",
+    name: "Graveyard",
     section: "Projects",
   },
   {
@@ -60,8 +61,12 @@ export default function MagicPortfolio() {
           return <GreatHallScene key={scene.id} />
         }
 
-        if(scene.id === "chamber"){
+        if(scene.id === "forbidden-forest"){
           return <ForbiddenForestScene key={scene.id} />
+        }
+
+        if(scene.id === "graveyard"){
+          return <Graveyard key={scene.id} />
         }
 
         return (

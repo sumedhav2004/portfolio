@@ -109,7 +109,7 @@ export default function ForbiddenForestScene() {
         <img 
           src="/themes/magic/elements/forbidden-forest/rocky-foreground.png" 
           alt=""
-          className="absolute bottom-[-10] left-0 h-auto w-full object-contain object-bottom"
+          className="absolute bottom-0 left-0 h-auto w-full object-contain object-bottom"
         />
         <div data-dementor="dementor3" className="absolute inset-0 ">
           <img 
