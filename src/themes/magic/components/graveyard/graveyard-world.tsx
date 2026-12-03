@@ -180,11 +180,6 @@ export default function GraveyardWorld({
         animationState={animationState}
         />
 
-        <GraveyardTrees
-        animationState={animationState}
-        projectCount={projects.length}
-        />
-
         {/* Independent project tombstones */}
 
       {/* Independent project tombstones */}

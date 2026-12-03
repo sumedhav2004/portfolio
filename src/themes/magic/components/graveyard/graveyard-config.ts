@@ -4,8 +4,8 @@ export const GRAVEYARD_CONFIG = {
   tombstoneOffset: 390,
 
   // Tombstone dimensions in world units
-  tombstoneWidth: 420,
-  tombstoneHeight: 480,
+  tombstoneWidth: 620,
+  tombstoneHeight: 670,
 
   // Ground texture
 groundTileSize: 650,

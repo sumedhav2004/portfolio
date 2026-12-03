@@ -1,4 +1,7 @@
 import type { Project } from "@/src/data/projects";
+import { ArrowUpRight, ExternalLink, Link2 } from "lucide-react";
+import Link from "next/link";
+import { FaGithub } from "react-icons/fa";
 
 interface TombstoneProps {
   project: Project;
@@ -40,7 +43,7 @@ export default function Tombstone({
       <div
         className="
           absolute
-          top-[36%]
+          top-[26%]
           bottom-[23%]
           left-[30%]
           right-[27%]
@@ -59,9 +62,34 @@ export default function Tombstone({
         </span>
 
         {/* Project name */}
-        <h2 className="mt-3 text-[24px] font-bold leading-tight">
+        <h3 className="mt-3 text-[18px] font-bold leading-tight">
           {project.name}
-        </h2>
+        </h3>
+
+        <div className="my-2 flex w-full items-center justify-center gap-2">
+            {project.deployedLink && (
+                <a
+                href={project.deployedLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit deployed project"
+                className="hover:text-primary"
+                >
+                  <ExternalLink size={24} />
+                </a>
+            )}
+            {project.githubLink && (
+                <a
+                href={project.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit deployed project"
+                className="hover:text-primary"
+                >
+                  <FaGithub size={24} />
+                </a>
+            )}
+        </div>
 
         {/* Decorative separator */}
         <div className="my-3 flex w-full items-center gap-2">
@@ -75,7 +103,7 @@ export default function Tombstone({
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="text-[11px] opacity-80"
+              className="text-[11px] opacity-80 rounded-md border p-1"
             >
               {tech}
             </span>
