@@ -3,19 +3,27 @@
 import { useRef } from "react";
 import { useGSAP } from "@/src/lib/animations/gsap";
 
+import projects from "@/src/data/projects";
+
 import Nagini, {
   type NaginiState,
 } from "../../../components/graveyard/nagini";
+
+import GraveyardWorld from "../../../components/graveyard/graveyard-world";
 
 import { createGraveyardAnimation } from "./graveyard-animation";
 
 export default function Graveyard() {
   const sectionRef = useRef<HTMLElement>(null);
+
   const descentRef = useRef<HTMLDivElement>(null);
+
   const stageRef = useRef<HTMLDivElement>(null);
 
   const animationState = useRef<NaginiState>({
     progress: 0,
+    worldReveal: 0,
+    cameraZ: 0,
   });
 
   useGSAP(
@@ -32,7 +40,10 @@ export default function Graveyard() {
         section: sectionRef.current,
         descent: descentRef.current,
         stage: stageRef.current,
+
         animationState: animationState.current,
+
+        projectCount: projects.length,
       });
     },
     {
@@ -56,15 +67,24 @@ export default function Graveyard() {
         {/* Continuous animation stage */}
         <div
           ref={stageRef}
-          className="absolute bottom-0 h-[100svh] w-full"
+          className="absolute bottom-0 h-[100svh] w-full overflow-hidden"
         >
+          {/* Virtual graveyard world */}
           <div
             data-scene-layer="environment"
-            className="absolute inset-0 z-0 pointer-events-none"
-          />
+            className="absolute inset-0 z-0"
+          >
+            <GraveyardWorld
+              projects={projects}
+              animationState={animationState}
+            />
+          </div>
 
+          {/* Nagini remains in the foreground */}
           <div className="absolute inset-0 z-10 pointer-events-none">
-            <Nagini animationState={animationState} />
+            <Nagini
+              animationState={animationState}
+            />
           </div>
         </div>
 

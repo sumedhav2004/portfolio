@@ -172,7 +172,7 @@ if (
   const head = points[0];
   const radius = head.radius;
 
-  const spriteWidth = radius * 4.8;
+  const spriteWidth = radius * 5.6;
 
   const spriteHeight =
     spriteWidth *
@@ -188,7 +188,7 @@ if (
   ctx.drawImage(
     headImage,
     -spriteWidth / 2,
-    -spriteHeight * 0.35,
+    -spriteHeight * 0.43,
     spriteWidth,
     spriteHeight
   );

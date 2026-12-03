@@ -6,6 +6,8 @@ import { renderNagini } from "./nagini-engine";
 
 export interface NaginiState {
   progress: number;
+  worldReveal: number;
+  cameraZ: number;
 }
 
 interface NaginiProps {
